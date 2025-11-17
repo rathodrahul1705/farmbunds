@@ -1,0 +1,809 @@
+import React, { useState, useEffect } from 'react';
+import styles from './Products.module.css';
+
+const Products = () => {
+  const categories = [
+    'All Products',
+    'Grains and Millets',
+    'Spices',
+    'Pulses',
+    'Flours',
+    'Fruits and Vegetables',
+    'Religious Products',
+    'Processed Food',
+    'Milk Products',
+    'Jaggery Products',
+    'Oil Products',
+    'Dehydrated Products'
+  ];
+
+  const products = [
+    {
+      name: 'Organic Brown Rice',
+      description: 'High-quality organic brown rice, rich in fiber and nutrients',
+      price: '$12.99',
+      image: '/home/product/brown-rice.jpg',
+      category: 'Grains and Millets',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0101',
+      availability: 'In Stock',
+      minOrder: '5kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Whole Wheat Grains',
+      description: 'Premium whole wheat grains for healthy meals',
+      price: '$8.99',
+      image: '/home/product/whole-wheat-grain.jpg',
+      category: 'Grains and Millets',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0101',
+      availability: 'In Stock',
+      minOrder: '2kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Pearl Millet (Bajra)',
+      description: 'Nutritious pearl millet, perfect for rotis and porridge',
+      price: '$6.99',
+      image: '/home/product/pearl_millet.webp',
+      category: 'Grains and Millets',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0101',
+      availability: 'Limited Stock',
+      minOrder: '3kg',
+      deliveryTime: '3-4 days'
+    },
+    {
+      name: 'Basmati Rice',
+      description: 'Aromatic long-grain basmati rice for biryanis',
+      price: '$15.99',
+      image: '/home/product/basmati_rice.jpg',
+      category: 'Grains and Millets',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0101',
+      availability: 'In Stock',
+      minOrder: '5kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Quinoa',
+      description: 'Organic quinoa, high in protein and gluten-free',
+      price: '$18.99',
+      image: '/home/product/quinoa.jpg',
+      category: 'Grains and Millets',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0101',
+      availability: 'In Stock',
+      minOrder: '2kg',
+      deliveryTime: '3-5 days'
+    },
+    {
+      name: 'Oats',
+      description: 'Whole grain oats for healthy breakfast',
+      price: '$7.49',
+      image: '/home/product/oats.jpg',
+      category: 'Grains and Millets',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0101',
+      availability: 'In Stock',
+      minOrder: '3kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Finger Millet (Ragi)',
+      description: 'Calcium-rich finger millet flour',
+      price: '$9.99',
+      image: '/home/product/finger_millet.jpg',
+      category: 'Grains and Millets',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0101',
+      availability: 'In Stock',
+      minOrder: '2kg',
+      deliveryTime: '3-4 days'
+    },
+
+    // Spices
+    {
+      name: 'Organic Turmeric Powder',
+      description: 'Pure organic turmeric with natural healing properties',
+      price: '$5.99',
+      image: '/home/product/turmeric_powder.webp',
+      category: 'Spices',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0102',
+      availability: 'In Stock',
+      minOrder: '500g',
+      deliveryTime: '1-2 days'
+    },
+    {
+      name: 'Cumin Seeds',
+      description: 'Aromatic cumin seeds for flavorful cooking',
+      price: '$4.49',
+      image: '/home/product/cumin_seeds.jpeg',
+      category: 'Spices',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0102',
+      availability: 'In Stock',
+      minOrder: '250g',
+      deliveryTime: '1-2 days'
+    },
+    {
+      name: 'Coriander Powder',
+      description: 'Freshly ground coriander powder',
+      price: '$3.99',
+      image: '/home/product/coriander_powder.webp',
+      category: 'Spices',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0102',
+      availability: 'Out of Stock',
+      minOrder: '250g',
+      deliveryTime: '5-7 days'
+    },
+    {
+      name: 'Red Chili Powder',
+      description: 'Spicy red chili powder for authentic taste',
+      price: '$6.49',
+      image: '/home/product/red_chili_powder.jpg',
+      category: 'Spices',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0102',
+      availability: 'In Stock',
+      minOrder: '250g',
+      deliveryTime: '1-2 days'
+    },
+    {
+      name: 'Garam Masala',
+      description: 'Traditional Indian spice blend',
+      price: '$7.99',
+      image: '/home/product/garam_masala.jpeg',
+      category: 'Spices',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0102',
+      availability: 'In Stock',
+      minOrder: '200g',
+      deliveryTime: '1-2 days'
+    },
+    {
+      name: 'Black Pepper',
+      description: 'Freshly ground black pepper corns',
+      price: '$8.99',
+      image: '/home/product/black_pepper.jpg',
+      category: 'Spices',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0102',
+      availability: 'In Stock',
+      minOrder: '200g',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Cardamom Green',
+      description: 'Premium green cardamom for sweets and tea',
+      price: '$12.99',
+      image: '/home/product/green_cardamom.webp',
+      category: 'Spices',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0102',
+      availability: 'Limited Stock',
+      minOrder: '100g',
+      deliveryTime: '2-3 days'
+    },
+
+    // Pulses
+    {
+      name: 'Toor Dal',
+      description: 'High-quality pigeon peas for traditional dishes',
+      price: '$4.99',
+      image: '/home/product/toor_dal.webp',
+      category: 'Pulses',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0103',
+      availability: 'In Stock',
+      minOrder: '2kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Moong Dal',
+      description: 'Split green gram for healthy recipes',
+      price: '$5.49',
+      image: '/home/product/moong_dal.jpg',
+      category: 'Pulses',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0103',
+      availability: 'In Stock',
+      minOrder: '2kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Chana Dal',
+      description: 'Split Bengal gram for nutritious meals',
+      price: '$4.79',
+      image: '/home/product/chana_dal.webp',
+      category: 'Pulses',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0103',
+      availability: 'In Stock',
+      minOrder: '2kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Urad Dal',
+      description: 'Black gram for idlis and dosas',
+      price: '$5.99',
+      image: '/home/product/urad_dal.jpg',
+      category: 'Pulses',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0103',
+      availability: 'In Stock',
+      minOrder: '2kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Masoor Dal',
+      description: 'Red lentils for quick cooking',
+      price: '$4.29',
+      image: '/home/product/masoor_dal.webp',
+      category: 'Pulses',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0103',
+      availability: 'In Stock',
+      minOrder: '2kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Rajma',
+      description: 'Kidney beans for North Indian curry',
+      price: '$6.49',
+      image: '/home/product/rajma.webp',
+      category: 'Pulses',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0103',
+      availability: 'Limited Stock',
+      minOrder: '2kg',
+      deliveryTime: '3-4 days'
+    },
+
+    // Flours
+    {
+      name: 'Whole Wheat Flour',
+      description: 'Freshly milled whole wheat flour',
+      price: '$3.99',
+      image: '/home/product/wheat_flour.webp',
+      category: 'Flours',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0104',
+      availability: 'In Stock',
+      minOrder: '5kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Besan (Gram Flour)',
+      description: 'Chickpea flour for pakoras and sweets',
+      price: '$5.49',
+      image: '/home/product/besan.webp',
+      category: 'Flours',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0104',
+      availability: 'In Stock',
+      minOrder: '3kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Rice Flour',
+      description: 'Fine rice flour for gluten-free baking',
+      price: '$4.99',
+      image: '/home/product/rice_flour.jpeg',
+      category: 'Flours',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0104',
+      availability: 'In Stock',
+      minOrder: '3kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Ragi Flour',
+      description: 'Nutritious finger millet flour',
+      price: '$6.99',
+      image: '/home/product/ragi_flour.jpeg',
+      category: 'Flours',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0104',
+      availability: 'In Stock',
+      minOrder: '2kg',
+      deliveryTime: '3-4 days'
+    },
+    {
+      name: 'Multigrain Flour',
+      description: 'Healthy blend of 7 different grains',
+      price: '$7.49',
+      image: '/home/product/multigrain_flour.jpeg',
+      category: 'Flours',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0104',
+      availability: 'In Stock',
+      minOrder: '3kg',
+      deliveryTime: '2-3 days'
+    },
+
+    // Fruits and Vegetables
+    {
+      name: 'Organic Apples',
+      description: 'Fresh organic apples from Himalayan farms',
+      price: '$9.99',
+      image: '/home/product/organic_apples.jpg',
+      category: 'Fruits and Vegetables',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0105',
+      availability: 'In Stock',
+      minOrder: '3kg',
+      deliveryTime: '1-2 days'
+    },
+    {
+      name: 'Fresh Tomatoes',
+      description: 'Farm-fresh ripe tomatoes',
+      price: '$4.99',
+      image: '/home/product/fresh_tomatoes.jpg',
+      category: 'Fruits and Vegetables',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0105',
+      availability: 'In Stock',
+      minOrder: '5kg',
+      deliveryTime: '1 day'
+    },
+    {
+      name: 'Organic Bananas',
+      description: 'Naturally ripened organic bananas',
+      price: '$3.99',
+      image: '/home/product/organic_bananas.jpg',
+      category: 'Fruits and Vegetables',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0105',
+      availability: 'In Stock',
+      minOrder: '4kg',
+      deliveryTime: '1-2 days'
+    },
+    {
+      name: 'Fresh Potatoes',
+      description: 'Premium quality potatoes',
+      price: '$5.49',
+      image: '/home/product/fresh_potatoes.jpg',
+      category: 'Fruits and Vegetables',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0105',
+      availability: 'In Stock',
+      minOrder: '5kg',
+      deliveryTime: '1-2 days'
+    },
+    {
+      name: 'Seasonal Vegetable Box',
+      description: 'Mixed seasonal vegetables',
+      price: '$15.99',
+      image: '/home/product/vegetable_box.jpg',
+      category: 'Fruits and Vegetables',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0105',
+      availability: 'In Stock',
+      minOrder: '1 box',
+      deliveryTime: '1 day'
+    },
+
+    // Religious Products
+    {
+      name: 'Gangajal',
+      description: 'Holy water from River Ganga',
+      price: '$12.99',
+      image: '/home/product/gangajal.jpg',
+      category: 'Religious Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0106',
+      availability: 'In Stock',
+      minOrder: '1 liter',
+      deliveryTime: '3-5 days'
+    },
+    {
+      name: 'Sandalwood Paste',
+      description: 'Pure sandalwood for religious ceremonies',
+      price: '$8.99',
+      image: '/home/product/sandalwood_paste.avif',
+      category: 'Religious Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0106',
+      availability: 'In Stock',
+      minOrder: '200g',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Incense Sticks',
+      description: 'Natural fragrance incense sticks',
+      price: '$4.99',
+      image: '/home/product/incense_sticks.jpg',
+      category: 'Religious Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0106',
+      availability: 'In Stock',
+      minOrder: '1 pack',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Rudraksha Mala',
+      description: 'Authentic rudraksha beads',
+      price: '$29.99',
+      image: '/home/product/rudraksha_mala.jpg',
+      category: 'Religious Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0106',
+      availability: 'Limited Stock',
+      minOrder: '1 piece',
+      deliveryTime: '4-6 days'
+    },
+
+    // Processed Food
+    {
+      name: 'Organic Pasta',
+      description: 'Whole wheat organic pasta',
+      price: '$6.99',
+      image: '/home/product/organic_pasta.jpg',
+      category: 'Processed Food',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0107',
+      availability: 'In Stock',
+      minOrder: '5 packs',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Tomato Ketchup',
+      description: 'Organic tomato ketchup without preservatives',
+      price: '$4.49',
+      image: '/home/product/tomato_ketchup.jpeg',
+      category: 'Processed Food',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0107',
+      availability: 'In Stock',
+      minOrder: '3 bottles',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Ready-to-Eat Meals',
+      description: 'Healthy ready-to-eat Indian meals',
+      price: '$8.99',
+      image: '/home/product/ready_to_eat_meals.avif',
+      category: 'Processed Food',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0107',
+      availability: 'In Stock',
+      minOrder: '5 packs',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Organic Breakfast Cereal',
+      description: 'Mixed grain breakfast cereal',
+      price: '$7.99',
+      image: '/home/product/breakfast_cereal.jpg',
+      category: 'Processed Food',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0107',
+      availability: 'In Stock',
+      minOrder: '2 packs',
+      deliveryTime: '2-3 days'
+    },
+
+    // Milk Products
+    {
+      name: 'Organic Ghee',
+      description: 'Pure desi cow ghee',
+      price: '$24.99',
+      image: '/home/product/organic_ghee.webp',
+      category: 'Milk Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0108',
+      availability: 'In Stock',
+      minOrder: '500ml',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Paneer',
+      description: 'Fresh homemade cottage cheese',
+      price: '$9.99',
+      image: '/home/product/paneer.webp',
+      category: 'Milk Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0108',
+      availability: 'In Stock',
+      minOrder: '500g',
+      deliveryTime: '1-2 days'
+    },
+    {
+      name: 'Yogurt',
+      description: 'Fresh probiotic yogurt',
+      price: '$5.99',
+      image: '/home/product/yogurt.jpg',
+      category: 'Milk Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0108',
+      availability: 'In Stock',
+      minOrder: '1kg',
+      deliveryTime: '1-2 days'
+    },
+    {
+      name: 'Fresh Milk',
+      description: 'Organic farm fresh milk',
+      price: '$6.99',
+      image: '/home/product/fresh_milk.png',
+      category: 'Milk Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0108',
+      availability: 'Limited Stock',
+      minOrder: '2 liters',
+      deliveryTime: '1 day'
+    },
+
+    // Jaggery Products
+    {
+      name: 'Organic Jaggery',
+      description: 'Pure sugarcane jaggery',
+      price: '$8.99',
+      image: '/home/product/organic_jaggery.webp',
+      category: 'Jaggery Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0109',
+      availability: 'In Stock',
+      minOrder: '1kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Jaggery Powder',
+      description: 'Granulated jaggery for easy use',
+      price: '$9.49',
+      image: '/home/product/jaggery_powder.webp',
+      category: 'Jaggery Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0109',
+      availability: 'In Stock',
+      minOrder: '1kg',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Palm Jaggery',
+      description: 'Traditional palm jaggery',
+      price: '$11.99',
+      image: '/home/product/palm_jaggery.jpg',
+      category: 'Jaggery Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0109',
+      availability: 'Limited Stock',
+      minOrder: '500g',
+      deliveryTime: '3-4 days'
+    },
+
+    // Oil Products
+    {
+      name: 'Cold-Pressed Mustard Oil',
+      description: 'Pure cold-pressed mustard oil',
+      price: '$14.99',
+      image: '/home/product/mustard_oil.webp',
+      category: 'Oil Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0110',
+      availability: 'In Stock',
+      minOrder: '1 liter',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Organic Coconut Oil',
+      description: 'Virgin coconut oil for cooking and hair',
+      price: '$16.99',
+      image: '/home/product/coconut_oil.webp',
+      category: 'Oil Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0110',
+      availability: 'In Stock',
+      minOrder: '500ml',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Sesame Oil',
+      description: 'Pure sesame oil for cooking',
+      price: '$12.99',
+      image: '/home/product/sesame_oil.jpg',
+      category: 'Oil Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0110',
+      availability: 'In Stock',
+      minOrder: '1 liter',
+      deliveryTime: '2-3 days'
+    },
+    {
+      name: 'Groundnut Oil',
+      description: 'Refined groundnut oil',
+      price: '$10.99',
+      image: '/home/product/groundnut_oil.jpeg',
+      category: 'Oil Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0110',
+      availability: 'In Stock',
+      minOrder: '1 liter',
+      deliveryTime: '2-3 days'
+    },
+
+    // Dehydrated Products
+    {
+      name: 'Dehydrated Onion Flakes',
+      description: 'Crispy dehydrated onion for cooking',
+      price: '$7.99',
+      image: '/home/product/onion_flakes.webp',
+      category: 'Dehydrated Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0111',
+      availability: 'In Stock',
+      minOrder: '500g',
+      deliveryTime: '3-4 days'
+    },
+    {
+      name: 'Dry Mango Powder',
+      description: 'Tangy amchur powder for flavoring',
+      price: '$6.49',
+      image: '/home/product/mango_powder.jpg',
+      category: 'Dehydrated Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0111',
+      availability: 'In Stock',
+      minOrder: '250g',
+      deliveryTime: '3-4 days'
+    },
+    {
+      name: 'Dehydrated Ginger',
+      description: 'Dry ginger for tea and cooking',
+      price: '$8.99',
+      image: '/home/product/dehydrated_ginger.jpg',
+      category: 'Dehydrated Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0111',
+      availability: 'In Stock',
+      minOrder: '200g',
+      deliveryTime: '3-4 days'
+    },
+    {
+      name: 'Dry Coconut Powder',
+      description: 'Desiccated coconut for sweets',
+      price: '$5.99',
+      image: '/home/product/coconut_powder.jpeg',
+      category: 'Dehydrated Products',
+      contactEmail: 'connect@farmbunds.com',
+      phone: '+1-555-0111',
+      availability: 'In Stock',
+      minOrder: '500g',
+      deliveryTime: '3-4 days'
+    }
+  ];
+
+  const [selectedCategory, setSelectedCategory] = useState('All Products');
+  const [filteredProducts, setFilteredProducts] = useState(products);
+  const [selectedProduct, setSelectedProduct] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [inquiryForm, setInquiryForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+    quantity: ''
+  });
+
+  const handleCategoryFilter = (category) => {
+    setSelectedCategory(category);
+    if (category === 'All Products') {
+      setFilteredProducts(products);
+    } else {
+      const filtered = products.filter(product => product.category === category);
+      setFilteredProducts(filtered);
+    }
+  };
+
+  const handleInquiryClick = (product) => {
+    setSelectedProduct(product);
+    setIsModalOpen(true);
+    setInquiryForm(prev => ({
+      ...prev,
+      message: `I'm interested in ${product.name}. Please provide more details.`
+    }));
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedProduct(null);
+    setInquiryForm({
+      name: '',
+      email: '',
+      phone: '',
+      message: '',
+      quantity: ''
+    });
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setInquiryForm(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmitInquiry = (e) => {
+    e.preventDefault();
+    console.log('Inquiry submitted:', {
+      product: selectedProduct?.name,
+      ...inquiryForm
+    });
+    
+    alert('Thank you for your inquiry! We will contact you soon.');
+    handleCloseModal();
+  };
+
+  return (
+    <div className={styles.products}>
+      <section className={styles.hero}>
+        <div className="container">
+          <h1>Our Products</h1>
+          <p>Fresh, organic, and delivered with care</p>
+        </div>
+      </section>
+
+      <section className={`section ${styles.productsSection}`}>
+        <div className="container">
+          {/* Category Filter with Horizontal Scroll */}
+          <div className={styles.categoryFilter}>
+            <h3>Browse Categories</h3>
+            <div className={styles.categoryScrollContainer}>
+              <div className={styles.categoryButtons}>
+                {categories.map((category, index) => (
+                  <button
+                    key={index}
+                    className={`${styles.categoryButton} ${
+                      selectedCategory === category ? styles.active : ''
+                    }`}
+                    onClick={() => handleCategoryFilter(category)}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Products Count */}
+          <div className={styles.productsCount}>
+            <p>
+              {filteredProducts.length} product{filteredProducts.length !== 1 ? 's' : ''} 
+              {selectedCategory !== 'All Products' && ` in ${selectedCategory}`}
+            </p>
+          </div>
+
+          {/* Products Grid */}
+          <div className={styles.grid}>
+            {filteredProducts.map((product, index) => (
+              <div key={index} className={styles.product}>
+                <div className={styles.image}>
+                  <img 
+                    src={product.image} 
+                  />
+                </div>
+                <div className={styles.content}>
+                  <h3>{product.name}</h3>
+                  <p className={styles.description}>{product.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* No Products Message */}
+          {filteredProducts.length === 0 && (
+            <div className={styles.noProducts}>
+              <p>No products found in this category.</p>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Products;
